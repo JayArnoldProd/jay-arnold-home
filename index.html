@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="referrer" content="no-referrer">
+  <title>Jay Arnold · Music &amp; Games</title>
+  <meta name="description" content="Hear Jay Arnold’s music, play his games, request a studio session and find upcoming dates.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
+  <script src="tape.js" defer></script>
+  <script src="dates.js" defer></script>
+</head>
+<body id="home">
+<header class="wrap">
+  <a class="logo" aria-label="Jay Arnold home" href="#home"><img width="53" height="38" src="mark.svg" alt=""></a>
+  <nav aria-label="Main" id="links">
+    <a href="#home" aria-current="location">Home</a><a href="#work">Portfolio</a>
+    <a href="https://play.jayarnold.ai/">Arcade <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+    <a href="https://studio.jayarnold.ai/">Studio <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+    <a href="#dates">Dates</a><a href="#socials">Socials</a>
+  </nav>
+  <div class="actions">
+    <button id="open" class="chip"><svg class="icon-user-round" aria-hidden="true"><use href="icons.svg#user-round"></use></svg><span>My space</span></button>
+    <button class="square" id="menu" aria-controls="links" aria-label="Navigation" aria-expanded="false"><svg class="icon-menu" aria-hidden="true"><use href="icons.svg#menu"></use></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="jay">
+    <div class="intro">
+      <div class="eyebrow"><i></i><span id="welcome">Sound &amp; games</span></div>
+      <h1 id="jay"><img src="arnold.webp" alt="Jay Arnold" width="2022" height="778"></h1>
+      <p>I make music, design sound, and build games.</p>
+      <div class="buttons">
+        <a class="primary" href="https://studio.jayarnold.ai/">Book studio time <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+        <a class="secondary" href="https://play.jayarnold.ai/"><svg class="icon-gamepad-2" aria-hidden="true"><use href="icons.svg#gamepad-2"></use></svg> Play games</a>
+      </div>
+    </div>
+    <div class="deck">
+      <img src="tape.webp" width="1536" height="1024" alt="A silver cassette player with working tape controls" fetchpriority="high">
+      <div id="keys">
+        <button data-key="back" title="Previous track" aria-label="Previous track"></button>
+        <button data-key="play" title="Play" aria-label="Play"></button>
+        <button data-key="stop" title="Stop" aria-label="Stop"></button>
+        <button data-key="next" title="Next track" aria-label="Next track"></button>
+        <button data-key="pause" title="Pause" aria-label="Pause"></button>
+      </div>
+    </div>
+    <div class="player">
+      <audio id="music" preload="none" src="blacktop.mp3"></audio>
+      <button class="round" id="toggle" aria-label="Play soundtrack"><svg class="icon-play" aria-hidden="true"><use href="icons.svg#play"></use></svg><svg class="icon-pause" aria-hidden="true"><use href="icons.svg#pause"></use></svg></button>
+      <div class="song" aria-live="polite">
+        <strong id="title">Blacktop</strong><span>Pump 17 · Score</span>
+      </div>
+      <div class="scrub">
+        <canvas id="wave" width="600" height="84" aria-hidden="true"></canvas>
+        <input type="range" id="seek" min="0" max="40" step=".1" value="0" aria-label="Seek in track">
+      </div>
+      <span id="time">0:40</span>
+      <button id="next" aria-label="Next soundtrack" class="square"><svg class="icon-skip-forward" aria-hidden="true"><use href="icons.svg#skip-forward"></use></svg></button>
+    </div>
+  </section>
+  <section id="work">
+    <div class="heading">
+      <h2>Selected work</h2>
+      <div class="tabs" aria-label="Portfolio filters" role="group">
+        <button aria-pressed="true">All</button><button aria-pressed="false">Music</button><button aria-pressed="false">Games</button><button aria-pressed="false" aria-label="Saved" title="Saved"><svg class="icon-heart" aria-hidden="true"><use href="icons.svg#heart"></use></svg></button>
+      </div>
+    </div>
+    <div class="cards">
+      <article id="walking-dead" data-type="Music">
+        <a href="https://www.youtube.com/watch?v=eeQOzZ1enUs">
+          <img src="eeQOzZ1enUs.webp" alt="" width="1000" height="562"><h3>Walking Dead <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
+          <span>Instrumental · ’80s ballad trap</span>
+        </a>
+      </article>
+      <article id="pump-17" data-type="Games">
+        <a href="https://play.jayarnold.ai/pump17/">
+          <img src="pump.webp" alt="" width="1250" height="500"><h3>Bucky’s — Pump 17 <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
+          <span>Survival horror · Violence &amp; flashing lights</span>
+        </a>
+      </article>
+      <article id="x-out" data-type="Music">
+        <a href="https://www.youtube.com/watch?v=8wtw6VlnHBY">
+          <img src="8wtw6VlnHBY.webp" alt="" width="1000" height="562"><h3>X Out <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
+          <span>Instrumental · Trap</span>
+        </a>
+      </article>
+      <article id="yean-cat" data-type="Games">
+        <a href="https://play.jayarnold.ai/yean-cat/">
+          <img src="cat.svg" alt="" width="320" height="163"><h3>Yean Cat <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
+          <span>Arcade · 18+ · Explicit music</span>
+        </a>
+      </article>
+      <article id="dont-stop" data-type="Music">
+        <a href="https://www.youtube.com/watch?v=Hhc2y3Gas98">
+          <img src="Hhc2y3Gas98.webp" alt="" width="1000" height="562"><h3>Don’t Stop <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
+          <span>Instrumental · K-pop</span>
+        </a>
+      </article>
+      <a class="more" href="https://soundcloud.com/jayarnoldproduces"><svg class="icon-audio-lines" aria-hidden="true"><use href="icons.svg#audio-lines"></use></svg><strong>More music</strong><span>Listen on SoundCloud <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></span></a>
+    </div>
+    <p id="empty" hidden>Tap a heart to save music and games here.</p>
+  </section>
+  <section id="dates" class="row"><h2>Upcoming dates</h2>
+    <div id="shows"><p>No public dates announced yet.</p></div>
+    <a class="secondary" href="https://www.instagram.com/jayarnoldproduces/">Follow on Instagram <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+  </section>
+  <section id="socials" class="row">
+    <h2>Socials</h2>
+    <div class="social">
+      <a href="https://www.instagram.com/jayarnoldproduces/">Instagram <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+      <a href="https://www.youtube.com/@jayarnoldproduces">YouTube <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+      <a href="https://soundcloud.com/jayarnoldproduces">SoundCloud <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+      <a href="https://jay-arnold.itch.io/">itch.io <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+      <a href="https://github.com/JayArnoldProd">GitHub <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© Jay Arnold</span><a href="#home">Back to top ↑</a></footer>
+<dialog id="space" aria-labelledby="dialog-title">
+  <form method="dialog" id="profile">
+    <div class="heading"><h2 id="dialog-title">My space</h2><button class="square" type="button" id="close" aria-label="Close"><svg class="icon-x" aria-hidden="true"><use href="icons.svg#x"></use></svg></button></div>
+    <p id="storage">Your name, favorites and last track stay in this browser. No account needed.</p>
+    <label for="nickname">Display name</label>
+    <input type="text" maxlength="24" autocomplete="off" id="nickname" placeholder="Your first name">
+    <button class="primary" type="submit">Save preferences <svg class="icon-check" aria-hidden="true"><use href="icons.svg#check"></use></svg></button>
+    <button id="favorites" type="button">My favorites</button>
+    <button type="button" id="forget">Forget this browser</button>
+  </form>
+</dialog>
+<template id="love"><button class="heart" aria-pressed="false"><svg class="icon-heart" aria-hidden="true"><use href="icons.svg#heart"></use></svg></button></template>
+</body>
+</html>

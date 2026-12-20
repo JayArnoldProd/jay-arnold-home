@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 163" aria-hidden="true">
+          <defs>
+            <path id="stripe" d="M0 29h12v-6h16v-6h16v-5h18V7h25V3h28V0h48v9h-48v3H87v4H62v5H44v5H28v6H12v6H0z"/>
+            <g id="trail">
+              <use href="#stripe" fill="#ff479b"/><use href="#stripe" y="8" fill="#ff8940"/>
+              <use href="#stripe" y="16" fill="#ffd741"/><use href="#stripe" y="24" fill="#55ffd4"/>
+              <use href="#stripe" y="32" fill="#4cb1ff"/><use href="#stripe" y="40" fill="#a771ff"/>
+            </g>
+            <g id="ears">
+              <path fill="#ffd741" stroke="#0b0824" stroke-width="4" d="M115 55V10h7l30 21"/>
+              <path fill="#ff5995" d="M122 42V20l17 13"/>
+            </g>
+            <g id="letters" fill-rule="evenodd">
+              <path d="M28 101h12v15h4v5h6v-5h4v-15h12v20h-5v6h-8v15H41v-15h-8v-6h-5z"/>
+              <path d="M70 101h32v10H82v5h16v10H82v6h20v10H70z"/>
+              <path id="a" d="M106 142v-32h5v-5h5v-4h18v4h5v5h5v32h-12v-11h-14v11zm12-21h14v-7h-4v-3h-6v3h-4z"/>
+              <path d="M149 142v-41h12v6h5v6h5v6h4v-18h11v41h-11v-6h-5v-6h-5v-6h-5v18z"/>
+              <g transform="translate(9 0)">
+                <path d="M201 101h25v5h5v9h-12v-4h-11v21h11v-4h12v9h-5v5h-25v-5h-5v-31h5z"/>
+                <use href="#a" x="129"/>
+                <path d="M275 101h34v11h-11v30h-12v-30h-11z"/>
+              </g>
+            </g>
+          </defs>
+          <use href="#trail" y="43"/>
+          <use href="#trail" transform="translate(320 43) scale(-1 1)"/>
+          <use href="#ears"/><use href="#ears" transform="translate(320 0) scale(-1 1)"/>
+          <g transform="translate(160 68)">
+            <circle r="51" fill="#ff439c" stroke="#0b0824" stroke-width="4"/>
+            <circle r="46" fill="#100e30" stroke="#fff1ea" stroke-width="2"/>
+            <g fill="none" stroke-width="2">
+              <circle r="41" stroke="#413466"/><circle r="36" stroke="#413466"/>
+              <circle r="31" stroke="#413466"/>
+              <path stroke="#98caff" d="M-41 0a41 41 0 0 1 10-27M-36 0a36 36 0 0 1 7-21M-31 0a31 31 0 0 1 5-17M41 0a41 41 0 0 1-9 26M36 0a36 36 0 0 1-6 20M31 0a31 31 0 0 1-4 15"/>
+            </g>
+            <circle r="26" fill="#ff639b"/><circle r="23" fill="#ffd741"/>
+            <path fill="#140e32" d="M-15-7h5v8h-5zm25 0h5v8h-5zM-2 0h4v5h5v-2h3v5H7v2H2V8h-4v2h-5V8h-3V3h3v2h5z"/>
+            <path fill="#ff679c" d="M-19 3h6v4h-6zm32 0h6v4h-6z"/>
+          </g>
+          <use href="#star" transform="translate(71 28) scale(2)" fill="#ffd741"/>
+          <use href="#star" transform="translate(249 32) scale(1.6)" fill="#55ffd4"/>
+          <use href="#star" x="89" y="15" fill="#fffbee"/>
+          <use href="#star" x="222" y="17" fill="#fffbee"/>
+          <g transform="translate(13 4) skewX(-12)" stroke-linejoin="round">
+            <use href="#letters" y="6" stroke="#0a071e" stroke-width="11"/>
+            <use href="#letters" stroke="#0a071e" stroke-width="11"/>
+            <use href="#letters" y="5" fill="#ff439c"/>
+            <use href="#letters" y="2" fill="#ffa76c"/>
+            <use href="#letters" fill="#fffcee"/>
+          </g>
+        </svg>
