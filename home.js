@@ -46,7 +46,7 @@ const preferences = {
   }
 };
 function welcome(name) {
-  query("#welcome").textContent = name ? "Welcome back, " + name : "Sound & games";
+  query("#welcome").textContent = name ? "Welcome back, " + name : "Producer & Recording Engineer";
   query("#open span").textContent = name || "My space";
   query("#nickname").value = name;
 }
@@ -54,10 +54,20 @@ function render() {
   for (const card of cards) {
     const active = saved.has(card.id);
     card.querySelector("button").setAttribute("aria-pressed", String(active));
-    card.hidden = !(filter === "All" || filter === card.dataset.type || (filter === "Saved" && active));
+    const roles = card.dataset.roles?.split(" ");
+    card.hidden = filter === "Saved" ? !active :
+      !!roles && filter !== "All" && !roles.includes(filter.toLowerCase());
     card.classList.toggle("pinned", active);
   }
-  query(".more").hidden = filter === "Games" || filter === "Saved";
+  const onlySaved = filter === "Saved";
+  for (const group of document.querySelectorAll(".cards, .discography")) {
+    group.hidden = !group.querySelector("article:not([hidden])");
+  }
+  query("#games").hidden = onlySaved && query(".games").hidden;
+  query(".score").hidden = onlySaved && !saved.has("pump-17");
+  query(".credits-note").hidden = filter !== "All";
+  query("#work-title").textContent = onlySaved ? "Saved work" : "Selected work";
+  if (query(".score").hidden) query("#music").pause();
   query("#empty").hidden = filter !== "Saved" || saved.size > 0;
   query("#favorites").textContent = "My favorites (" + saved.size + ")";
   for (const button of filters) {
@@ -84,8 +94,12 @@ for (const card of cards) {
     if (card.hidden) filters[3].focus();
   };
 }
-// Put previous favorites first on a return visit without moving cards under the pointer.
-for (const card of [...cards].reverse()) if (saved.has(card.id)) query(".cards").prepend(card);
+// Saved games must never move into the artist credits, even on return visits.
+for (const link of document.querySelectorAll('a[href="#games"], a[href="#work"]')) {
+  link.addEventListener("click", () => {
+    if (filter === "Saved") filters[0].click();
+  });
+}
 welcome(preferences.read("nickname").slice(0,24));
 render();
 query("#open").onclick = () => space.showModal();
@@ -108,7 +122,6 @@ query("#forget").onclick = () => {
   for (const key of ["nickname","favorites","track"]) preferences.save(key,"");
   welcome("");
   filters[0].click();
-  for (const card of cards) query(".more").before(card);
   document.dispatchEvent(new Event("forget-track"));
   space.close();
 };
