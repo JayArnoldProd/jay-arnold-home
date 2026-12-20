@@ -23,6 +23,7 @@ function paint() {
 function playing() {
   const on = !audio.paused && !audio.ended;
   toggle.classList.toggle("playing",on);
+  query(".deck").classList.toggle("rolling",on);
   toggle.setAttribute("aria-label", on ? "Pause soundtrack" : "Play soundtrack");
 }
 function select(index) {

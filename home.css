@@ -97,3 +97,15 @@ dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
 #keys button:hover:after{content:attr(title);position:absolute;bottom:115%;left:50%;transform:translateX(-50%) skew(18deg) rotate(11deg);white-space:nowrap;font-size:13px;padding:6px 10px;color:#111;background:#fff;border-radius:5px}
 @media(max-width:800px){#jay{margin:9px auto 10px;width:min(88%,360px)}.hero:before{background-size:100% auto;background-position:center 10%;mask-image:radial-gradient(ellipse 60% 23% at 50% 17%,#000,transparent)}}
 @media(max-width:500px){.intro p{font-size:15px;text-wrap:balance}.deck{width:93%}.hero{padding-top:28px}#jay{width:82%}}
+/* Align the light on each spindle with the angle of the tape transport. */
+.hub{position:absolute;pointer-events:none;width:9.2%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg) scaleX(.83)}
+.hub.left{top:49.4%;left:32.9%}
+.hub.right{top:41.8%;left:56.6%}
+@media(prefers-reduced-motion:no-preference){
+ .hub::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;background:repeating-conic-gradient(#fff9 0deg,#fff1 12deg,transparent 25deg 72deg);mask-image:radial-gradient(circle,transparent 48%,#000 52% 64%,transparent 69%);animation:spin 2.1s linear infinite paused;transition:opacity .2s}
+ .right::before{animation-duration:1.7s}
+ .rolling .hub::before{animation-play-state:running;opacity:.8}
+ .hero:has(.rolling)::before{animation:ink-breathe 7s ease-in-out infinite alternate}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ @keyframes ink-breathe{to{opacity:.095;transform:translateY(-7px)}}
+}
