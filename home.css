@@ -2,14 +2,17 @@
 #menu{display:none}
 .hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(482px,41vw,606px);overflow:clip}
 .hero:before{content:"";position:absolute;inset:0;background:url(ink.webp) 0 45% / 64% auto no-repeat;opacity:.055;mask-image:radial-gradient(ellipse 43% 58% at 24% 35%,#000,transparent);pointer-events:none;z-index:-2}
-.portrait{position:absolute;right:0;top:3%;height:112%;width:auto;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 94%,transparent),linear-gradient(180deg,#000 62%,transparent 87%);mask-composite:intersect}
+.portrait{position:absolute;right:0;top:50%;transform:translateY(-44%);height:auto;width:min(58%,700px);z-index:-1;mask-image:linear-gradient(90deg,transparent 15%,#000 30%,#000 94%,transparent),linear-gradient(180deg,#000 62%,transparent 88%);mask-composite:intersect}
 .intro{position:relative;width:50%;padding:44px 0 52px}
 .eyebrow{font-size:11px;letter-spacing:.17em}
 .eyebrow i{border-radius:0;width:29px;height:1px}
 #jay{margin:16px 0 20px -3px;font-size:0;width:min(90%,492px)}
 #jay img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.2);animation:resolve .9s ease-out}
 @keyframes resolve{from{filter:blur(6px) grayscale(1) brightness(1.6);opacity:.25;transform:translateY(6px)}}
-.intro p{font-size:clamp(17px,1.38vw,21px);letter-spacing:-.025em;max-width:23em;text-wrap:balance;line-height:1.45;color:#c1c1c1}
+.intro p{font-size:clamp(16px,1.3vw,19px);letter-spacing:-.015em;max-width:28em;text-wrap:pretty;line-height:1.5;color:#dfdeda}
+.intro strong{font-weight:650;color:#fff}
+.intro .artists{font-size:clamp(15px,1.15vw,17px);line-height:1.52;color:#b7b6b5;margin-top:14px;max-width:31em}
+.artists span{white-space:nowrap}
 .buttons{margin-top:30px;gap:13px}
 #work,#games,.row{border-top:1px solid var(--rule);padding:48px 0 62px}
 .tabs{display:flex;gap:4px;align-items:center}
@@ -99,12 +102,12 @@ dialog p{margin:15px 0 22px}
 dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
 #forget{color:var(--text);font-size:14px}
 @media(max-width:1130px){
- .intro{width:54%}.portrait{right:-5%;height:110%}.intro p{max-width:385px}
+ .intro{width:54%}.portrait{right:-4%;width:59%}.intro p,.intro .artists{max-width:94%}
  .discography .credit{margin-right:36px}
 }
 @media(max-width:950px){
  .buttons{gap:9px}.buttons a{font-size:14px;padding:0 16px;min-height:48px}
- .hero{min-height:414px}.intro{padding:36px 0}.intro p{max-width:330px}
+ .hero{min-height:414px}.intro{padding:34px 0}.intro p{max-width:95%}
  .music{gap:17px}.credit{font-size:13px}.heart{top:9px;right:9px}.watch{left:9px;bottom:9px}
  .tabs button{padding:0 13px}
  #scores{margin-top:36px;padding-top:34px}
@@ -112,7 +115,7 @@ dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
 @media(max-width:800px){
  #menu{display:flex}nav{display:none}nav.visible{display:flex;position:absolute;inset:100% 0 auto;align-items:stretch;flex-direction:column;gap:0;background:#161616;border:1px solid #333;padding:10px 20px;border-radius:18px}
  nav a{padding:12px}nav a+a{border-top:1px solid #2a2a2a}
- .hero{min-height:390px}.portrait{height:auto;width:67%;top:3%;transform:none;right:-9%;max-height:111%;object-fit:contain;object-position:top}
+ .hero{min-height:390px}.portrait{width:62%;right:-7%}
  .intro{width:56%}.buttons a{font-size:14px;padding:0 13px}
  .intro p{font-size:16px}.intro .eyebrow{font-size:10px;letter-spacing:.11em}
  .tabs button{padding:0 12px}
@@ -134,7 +137,8 @@ dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
  .intro{grid-area:1/1;display:flex;flex-direction:column;align-items:center;width:100%;text-align:center;padding:0 0 34px;margin-top:min(64vw,298px)}
  .intro .eyebrow{overflow-wrap:anywhere;order:1;font-size:10px;letter-spacing:.14em;margin-top:16px}.intro .eyebrow i{display:none}
  #jay{width:min(91%,360px);margin:0;filter:drop-shadow(0 3px 8px #000)}
- .intro p{order:2;margin-top:10px;font-size:15px;max-width:335px}.buttons{order:3;margin-top:21px}
+ .intro p{order:2;margin-top:13px;font-size:15px;max-width:29em;text-wrap:balance}.buttons{order:3;margin-top:21px}
+ .intro .artists{font-size:14px;margin-top:11px;max-width:31em}
  .intro .buttons a{padding:0 16px}.intro .buttons svg{width:17px}
  #work .heading{flex-direction:column;align-items:flex-start;gap:18px}
  .tabs{margin-left:-2px;gap:1px;width:min(100%,405px);justify-content:space-between}
