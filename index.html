@@ -6,13 +6,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
   <meta name="referrer" content="no-referrer">
-  <title>Jay Arnold · Producer &amp; Recording Engineer</title>
-  <meta name="description" content="Watch Jay Arnold’s work with Snootie Wild, Scotty Huss, Jimmy Bolt, Lil Keed, and OTB Fastlane. Book studio time and explore his game audio.">
+  <title>Jay Arnold · Producer, Engineer &amp; Composer</title>
+  <meta name="description" content="Watch Jay Arnold’s work with Snootie Wild, Scotty Huss, Jimmy Bolt, Lil Keed, and OTB Fastlane. Hear his orchestral scores for Chernobog and Immortal Quest.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="home.css?v=ink-1">
-  <script src="home.js?v=credits-1" defer></script>
-  <script src="tape.js" defer></script>
+  <link rel="stylesheet" href="home.css?v=music-2">
+  <script src="home.js?v=music-2" defer></script>
   <script src="dates.js" defer></script>
 </head>
 <body id="home">
@@ -33,7 +32,7 @@
   <section class="hero" aria-labelledby="jay">
     <img class="portrait" src="portrait-noir.webp?v=ead37be3" width="1254" height="1254" alt="Ink illustration of Jay Arnold with a denim jacket draped over his shoulder" fetchpriority="high">
     <div class="intro">
-      <div class="eyebrow"><i></i><span id="welcome">Producer &amp; Recording Engineer</span></div>
+      <div class="eyebrow"><i></i><span id="welcome">Producer · Engineer · Composer</span></div>
       <h1 id="jay"><img src="arnold-noir.webp" alt="Jay Arnold" width="2023" height="777"></h1>
       <p>As lead engineer at Houston’s Yellowland Records, I worked on over 1,200 recordings.</p>
       <div class="buttons">
@@ -44,11 +43,12 @@
   </section>
   <section id="work" aria-labelledby="work-title">
     <div class="heading">
-      <h2 id="work-title">Selected work</h2>
+      <h2 id="work-title">Music credits</h2>
       <div class="tabs" aria-label="Portfolio filters" role="group">
-        <button aria-pressed="true">All</button><button aria-pressed="false">Production</button><button aria-pressed="false">Engineering</button><button aria-pressed="false" aria-label="Saved" title="Saved"><svg class="icon-heart" aria-hidden="true"><use href="icons.svg#heart"></use></svg></button>
+        <button aria-pressed="true">All</button><button aria-pressed="false">Production</button><button aria-pressed="false">Engineering</button><button aria-pressed="false">Scores</button><button aria-pressed="false" aria-label="Saved" title="Saved"><svg class="icon-heart" aria-hidden="true"><use href="icons.svg#heart"></use></svg></button>
       </div>
     </div>
+    <p class="genres" id="studio-genres"><svg class="icon-audio-lines" aria-hidden="true"><use href="icons.svg#audio-lines"></use></svg> Hip-hop <b>/</b> EDM <b>/</b> Pop <b>/</b> Singer-songwriter</p>
     <div class="cards music">
       <article id="dolla" data-roles="engineering">
         <a href="https://www.youtube.com/watch?v=gtLBb7hkbFk">
@@ -109,35 +109,54 @@
         </a>
       </article>
     </div>
-    <p id="empty" hidden>Tap the heart on a recording or game to save it here.</p>
     <div class="credits-note"><span class="eyebrow">Also worked with</span>
       <p>Kid Buu <b>·</b> IzzyyDrake <b>·</b> Atari Jones <b>·</b> 1020Meezy <b>·</b> Rap-a-Lot Kids</p>
     </div>
+    <section id="scores" aria-labelledby="scores-title">
+      <div class="heading">
+        <h2 id="scores-title">Game scores</h2>
+        <p class="genres"><svg class="icon-headphones" aria-hidden="true"><use href="icons.svg#headphones"></use></svg> Orchestral music by Jay Arnold</p>
+      </div>
+      <div class="cards scores">
+        <article id="chernobog" data-roles="scores">
+          <a href="https://www.youtube.com/watch?v=BD2IVR7BZi0">
+            <div class="scene"><img src="BD2IVR7BZi0.webp" width="720" height="404" alt=""></div>
+            <div class="caption">
+              <h3>Chernobog</h3>
+              <span><svg class="icon-play" aria-hidden="true"><use href="icons.svg#play"></use></svg> Watch battle demo <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+        <article id="immortal-quest" data-roles="scores">
+          <a href="https://play.jayarnold.ai/immortal-quest/">
+            <div class="scene"><img src="immortal-grove.webp" width="1600" height="900" alt=""></div>
+            <div class="caption">
+              <h3>Immortal Quest</h3>
+              <span><svg class="icon-gamepad-2" aria-hidden="true"><use href="icons.svg#gamepad-2"></use></svg> Play in browser <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+    <p id="empty" hidden>Tap the heart on a recording, score or game to save it here.</p>
   </section>
   <section id="games" aria-labelledby="games-title">
     <div class="heading"><h2 id="games-title">Games</h2>
       <a class="secondary" href="https://play.jayarnold.ai/"><svg class="icon-gamepad-2" aria-hidden="true"><use href="icons.svg#gamepad-2"></use></svg> Arcade <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></a>
     </div>
     <div class="cards games">
-      <article id="chernobog">
-        <a href="https://www.youtube.com/watch?v=BD2IVR7BZi0">
-          <div class="cover"><img src="BD2IVR7BZi0.webp" alt=""></div>
-          <h3>Chernobog <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
-          <span class="credit">Music &amp; sound design · Battle demo</span>
-        </a>
-      </article>
       <article id="yetaverse">
         <a href="https://www.youtube.com/watch?v=NR1Ldm5AhfE">
           <div class="cover"><img src="NR1Ldm5AhfE.webp" alt=""></div>
           <h3>Yellowland Yetaverse <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
-          <span class="credit">Virtual club · World design &amp; music</span>
+          <span class="credit">Virtual club · World design</span>
         </a>
       </article>
       <article id="yean-cat">
         <a href="https://play.jayarnold.ai/yean-cat/">
           <div class="cover"><img src="cat.svg" alt=""></div>
           <h3>Yean Cat <svg class="icon-arrow-up-right" aria-hidden="true"><use href="icons.svg#arrow-up-right"></use></svg></h3>
-          <span class="credit">Arcade · 18+ · Explicit music</span>
+          <span class="credit">Arcade · 18+ · Explicit content</span>
         </a>
       </article>
       <article id="pump-17">
@@ -147,37 +166,6 @@
           <span class="credit">Survival horror · Violence &amp; flashing lights</span>
         </a>
       </article>
-    </div>
-    <div class="score">
-      <div class="deck">
-        <img src="tape.webp" width="1536" height="1024" alt="A silver cassette player with working tape controls" fetchpriority="low">
-        <div class="hub left" aria-hidden="true"></div>
-        <div class="hub right" aria-hidden="true"></div>
-        <div id="keys">
-          <button data-key="back" title="Previous track" aria-label="Previous track"></button>
-          <button data-key="play" title="Play" aria-label="Play"></button>
-          <button data-key="stop" title="Stop" aria-label="Stop"></button>
-          <button data-key="next" title="Next track" aria-label="Next track"></button>
-          <button data-key="pause" title="Pause" aria-label="Pause"></button>
-        </div>
-      </div>
-      <div class="score-copy">
-        <div class="eyebrow"><i></i>Original score</div>
-        <h3>Bucky’s Pump 17</h3>
-        <div class="player">
-          <audio id="music" preload="none" src="blacktop.mp3"></audio>
-          <button class="round" id="toggle" aria-label="Play soundtrack"><svg class="icon-play" aria-hidden="true"><use href="icons.svg#play"></use></svg><svg class="icon-pause" aria-hidden="true"><use href="icons.svg#pause"></use></svg></button>
-          <div class="song" aria-live="polite">
-            <strong id="title">Blacktop</strong><span>Jay Arnold</span>
-          </div>
-          <div class="scrub">
-            <canvas id="wave" width="600" height="84" aria-hidden="true"></canvas>
-            <input type="range" id="seek" min="0" max="40" step=".1" value="0" aria-label="Seek in track">
-          </div>
-          <span id="time">0:40</span>
-          <button id="next" aria-label="Next soundtrack" class="square"><svg class="icon-skip-forward" aria-hidden="true"><use href="icons.svg#skip-forward"></use></svg></button>
-        </div>
-      </div>
     </div>
   </section>
   <section id="dates" class="row"><h2>Upcoming dates</h2>
@@ -199,7 +187,7 @@
 <dialog id="space" aria-labelledby="dialog-title">
   <form method="dialog" id="profile">
     <div class="heading"><h2 id="dialog-title">My space</h2><button class="square" type="button" id="close" aria-label="Close"><svg class="icon-x" aria-hidden="true"><use href="icons.svg#x"></use></svg></button></div>
-    <p id="storage">Your name, favorites and last track stay in this browser. No account needed.</p>
+    <p id="storage">Your name and favorites stay in this browser. No account needed.</p>
     <label for="nickname">Display name</label>
     <input type="text" maxlength="24" autocomplete="off" id="nickname" placeholder="Your first name">
     <button class="primary" type="submit">Save preferences <svg class="icon-check" aria-hidden="true"><use href="icons.svg#check"></use></svg></button>

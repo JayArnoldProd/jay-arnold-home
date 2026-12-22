@@ -2,6 +2,7 @@
 const query = selector => document.querySelector(selector);
 const cards = [...document.querySelectorAll("article")];
 const filters = [...document.querySelectorAll(".tabs button")];
+const savedFilter = query('.tabs [aria-label="Saved"]');
 const menu = query("#menu");
 const space = query("#space");
 const saved = new Set();
@@ -46,7 +47,7 @@ const preferences = {
   }
 };
 function welcome(name) {
-  query("#welcome").textContent = name ? "Welcome back, " + name : "Producer & Recording Engineer";
+  query("#welcome").textContent = name ? "Welcome back, " + name : "Producer · Engineer · Composer";
   query("#open span").textContent = name || "My space";
   query("#nickname").value = name;
 }
@@ -63,11 +64,13 @@ function render() {
   for (const group of document.querySelectorAll(".cards, .discography")) {
     group.hidden = !group.querySelector("article:not([hidden])");
   }
-  query("#games").hidden = onlySaved && query(".games").hidden;
-  query(".score").hidden = onlySaved && !saved.has("pump-17");
+  const hasRecords = !query(".music").hidden || !query(".discography").hidden;
+  query("#studio-genres").hidden = !hasRecords || onlySaved;
+  query("#games").hidden = query(".games").hidden;
+  query("#scores").hidden = query(".scores").hidden;
+  query("#scores").classList.toggle("first", !hasRecords);
   query(".credits-note").hidden = filter !== "All";
-  query("#work-title").textContent = onlySaved ? "Saved work" : "Selected work";
-  if (query(".score").hidden) query("#music").pause();
+  query("#work-title").textContent = onlySaved ? "Saved work" : "Music credits";
   query("#empty").hidden = filter !== "Saved" || saved.size > 0;
   query("#favorites").textContent = "My favorites (" + saved.size + ")";
   for (const button of filters) {
@@ -91,7 +94,7 @@ for (const card of cards) {
     else saved.add(card.id);
     preferences.save("favorites", [...saved].join(","));
     render();
-    if (card.hidden) filters[3].focus();
+    if (card.hidden) savedFilter.focus();
   };
 }
 // Saved games must never move into the artist credits, even on return visits.
@@ -113,7 +116,7 @@ query("#profile").onsubmit = event => {
 };
 query("#favorites").onclick = () => {
   space.close();
-  filters[3].click();
+  savedFilter.click();
   location.hash = "work";
   query("#work").scrollIntoView();
 };
@@ -122,6 +125,5 @@ query("#forget").onclick = () => {
   for (const key of ["nickname","favorites","track"]) preferences.save(key,"");
   welcome("");
   filters[0].click();
-  document.dispatchEvent(new Event("forget-track"));
   space.close();
 };

@@ -61,37 +61,34 @@ article a:hover .watch{transform:scale(1.1)}
 .credits-note p{font-size:17px;color:#c5c5c5;letter-spacing:-.02em}
 .credits-note b{font-weight:400;color:#808080;padding:0 7px}
 #empty{margin:32px 0 0}
-.games{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.games{gap:20px}
 .games h3{margin:14px 0 4px;font-size:clamp(18px,1.5vw,23px)}
 .games .credit{font-size:13px}
 #games .secondary{min-height:43px;font-size:14px;padding:0 17px}
 #games .secondary svg{width:17px}
-.score{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:4%;margin-top:42px;border-top:1px solid var(--rule);isolation:isolate;padding-top:20px}
-.score-copy{width:46%}
-.score h3{margin:16px 0 22px;font-size:clamp(26px,2.5vw,37px)}
-.deck{position:relative;width:42%}
-.deck img{display:block;filter:grayscale(1);width:100%;height:auto;mask-image:linear-gradient(to left,transparent,#000 6%,#000 94%,transparent)}
-#keys{position:absolute;display:flex;left:25.9%;top:68.8%;width:36.4%;height:10%;transform:rotate(-11deg) skew(-18deg)}
-#keys button{flex:1;border-radius:4px}
-#keys button:hover,#keys button:focus-visible{background:#ffffff30;box-shadow:inset 0 0 0 2px var(--orange)}
-#keys button:active{background:#ffffff60}
-.player{width:min(93%,504px);display:flex;gap:15px;align-items:center}
-.round{width:44px;height:44px;flex-shrink:0;background:#252525;border:1px solid #3c3c3c}
-.round:hover{background:#383838}
-.round svg{fill:currentColor;width:17px}
-.icon-play{margin-left:2px}
-.round:not(.playing) .icon-pause,.round.playing .icon-play{display:none}
-.playing svg{color:var(--orange)}
-.song{font-size:14px;min-width:93px;line-height:1.38}
-.song strong{display:block;font-weight:650}
-.song span{color:#aaa;font-size:12px}
-.scrub{flex:1;position:relative;height:44px}
-canvas,input[type=range]{width:100%;height:100%;position:absolute;inset:0}
-input[type=range]{opacity:0;cursor:pointer;margin:0}
-.scrub:focus-within{outline:2px solid var(--orange)}
-#time{font:12px var(--mono);color:var(--text)}
-#next{margin-left:-10px}
-#next svg{width:16px;fill:currentColor}
+.genres{display:flex;align-items:center;gap:clamp(8px,1vw,15px);color:#c0bfbc;letter-spacing:-.01em;font-size:15px}
+.genres b{font-weight:400;color:#676767}
+.genres svg{width:18px;color:#eae9e6}
+#studio-genres{margin-top:14px}
+#scores{margin-top:52px;border-top:1px solid var(--rule);padding-top:48px}
+#scores.first{margin-top:26px;border-top:none;padding-top:0}
+#scores.first h2{font-size:24px}
+.scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scores article{border-radius:14px;background:#101010;box-shadow:inset 0 0 0 1px #ffffff1a}
+.scores a{border-radius:inherit}
+.scene{position:relative;overflow:hidden;border-radius:14px 14px 0 0;aspect-ratio:3.2;mask-image:linear-gradient(#000 42%,#000e 60%,transparent)}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .45s,transform .6s}
+/* Keep the battle artwork in frame without the demo thumbnail’s arrow and lettering. */
+#chernobog img{width:129%;margin-left:-29%;object-position:center 68%}
+#immortal-quest img{object-position:center 95%}
+#immortal-quest a:not(:hover,:focus-visible) img{filter:grayscale(1) brightness(1.34)}
+.caption{position:relative;margin-top:-5%;padding:0 clamp(18px,2vw,32px) 26px}
+.caption h3{font-size:clamp(26px,2.35vw,36px);font-weight:580;letter-spacing:-.045em}
+.caption span{display:flex;align-items:center;gap:9px;margin-top:11px;color:#d3d2cf;font-size:14px;font-weight:550}
+.caption svg{width:17px;height:17px}
+.caption .icon-play{width:13px;fill:currentColor}
+.caption .icon-arrow-up-right{width:15px;color:#aaa;transition:transform .25s}
+.scores a:hover span{color:white}
 .row{padding:52px 0;gap:23px;flex-wrap:wrap}
 .social{flex-wrap:wrap;gap:25px}
 #shows time{color:var(--orange);display:block}
@@ -101,29 +98,16 @@ dialog h2{font-size:31px}
 dialog p{margin:15px 0 22px}
 dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
 #forget{color:var(--text);font-size:14px}
-#keys button{position:relative}
-#keys button:hover:after{content:attr(title);position:absolute;bottom:115%;left:50%;transform:translateX(-50%) skew(18deg) rotate(11deg);white-space:nowrap;font-size:13px;padding:6px 10px;color:#111;background:#fff;border-radius:5px}
-/* Align the light on each spindle with the angle of the tape transport. */
-.hub{position:absolute;pointer-events:none;width:9.2%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg) scaleX(.83)}
-.hub.left{top:49.4%;left:32.9%}
-.hub.right{top:41.8%;left:56.6%}
-@media(prefers-reduced-motion:no-preference){
- .hub::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;background:repeating-conic-gradient(#fff9 0deg,#fff1 12deg,transparent 25deg 72deg);mask-image:radial-gradient(circle,transparent 48%,#000 52% 64%,transparent 69%);animation:spin 2.1s linear infinite paused;transition:opacity .2s}
- .right::before{animation-duration:1.7s}
- .rolling .hub::before{animation-play-state:running;opacity:.8}
- @keyframes spin{to{transform:rotate(360deg)}}
-}
-
 @media(max-width:1130px){
  .intro{width:54%}.portrait{right:-5%;height:110%}.intro p{max-width:385px}
- .player{gap:9px;width:100%}.games{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
  .discography .credit{margin-right:36px}
 }
 @media(max-width:950px){
  .buttons{gap:9px}.buttons a{font-size:14px;padding:0 16px;min-height:48px}
  .hero{min-height:414px}.intro{padding:36px 0}.intro p{max-width:330px}
  .music{gap:17px}.credit{font-size:13px}.heart{top:9px;right:9px}.watch{left:9px;bottom:9px}
- .score-copy{width:52%}.deck{width:44%}
+ .tabs button{padding:0 13px}
+ #scores{margin-top:36px;padding-top:34px}
 }
 @media(max-width:800px){
  #menu{display:flex}nav{display:none}nav.visible{display:flex;position:absolute;inset:100% 0 auto;align-items:stretch;flex-direction:column;gap:0;background:#161616;border:1px solid #333;padding:10px 20px;border-radius:18px}
@@ -140,9 +124,8 @@ dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
  .discography .heart{right:29px}
  .row{flex-direction:column;align-items:flex-start;padding:36px 0;gap:16px}.social{gap:15px 20px}
  #work,#games{padding:34px 0 42px}
- .score{flex-direction:column;padding:0;margin-top:34px;text-align:center}
- .score-copy{width:min(100%,460px)}.score .eyebrow{justify-content:center}.deck{width:min(90%,420px)}
- .player{text-align:left}.score h3{margin:8px 0 16px}
+ .games{gap:14px}.games h3{font-size:17px}
+ #scores .genres{font-size:14px}
 }
 @media(max-width:680px){
  .hero{justify-items:center;align-items:start;min-height:auto;padding-top:12px}
@@ -154,7 +137,15 @@ dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
  .intro p{order:2;margin-top:10px;font-size:15px;max-width:335px}.buttons{order:3;margin-top:21px}
  .intro .buttons a{padding:0 16px}.intro .buttons svg{width:17px}
  #work .heading{flex-direction:column;align-items:flex-start;gap:18px}
- .tabs{margin-left:-2px}.tabs button{height:38px;padding:0 14px}
+ .tabs{margin-left:-2px;gap:1px;width:min(100%,405px);justify-content:space-between}
+ .tabs button{height:38px;padding:0 clamp(7px,2.35vw,12px);font-size:13px}
+ .genres{font-size:13px;gap:8px}
+ #studio-genres{margin-top:18px}
+ #scores .heading{gap:10px}
+ #scores.first{margin-top:23px}
+ .scores{grid-template-columns:1fr;gap:20px;margin-top:22px}
+ .caption{padding-bottom:21px}
+ .caption span{margin-top:7px}
  .music,.games{grid-template-columns:1fr;gap:29px;margin-top:22px}
  .music .track{margin-top:14px}.artist{font-size:15px}.credit{font-size:14px}
  .music h3{font-size:24px}.music a>.icon-arrow-up-right{width:20px}
@@ -166,7 +157,10 @@ dialog button:not(.square){width:100%;justify-content:center;margin-top:18px}
  .games h3{font-size:21px}.games .credit{font-size:14px}
 }
 @media(max-width:375px){
- .intro .buttons a{font-size:13px;padding:0 10px}.tabs button{padding:0 9px;font-size:13px}
+ .intro .buttons a{font-size:13px;padding:0 10px}.tabs button{padding:0 6px;font-size:12px}
  .discography a{grid-template-columns:69px minmax(0,1fr);column-gap:10px}
- #time{display:none}.song{min-width:81px}.player{gap:7px}
+ .tabs button{height:34px}
+ .tabs button:first-child,.tabs button:last-child{min-width:32px}
+ .genres{font-size:12px;gap:6px}
+ #studio-genres svg{display:none}
 }
